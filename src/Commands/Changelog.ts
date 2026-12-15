@@ -47,7 +47,13 @@ const CHANGELOG: Record<string, {date: string, changes: string[]}> = {
 			"Fixed invites and users staying \"not found\" after a temporary Discord hiccup",
 			"Updated this changelog command"
 		]
-	}
+	},
+	"4.0.2": {
+		date: "2026 December 15th",
+		changes: [
+			"General house cleaning and dependency updates"
+		]
+	},
 }
 
 function ParseSemver(input: string): [major: string, minor: string, patch: string] {
