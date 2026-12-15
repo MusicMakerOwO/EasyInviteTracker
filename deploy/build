@@ -1,0 +1,4 @@
+#!/bin/sh
+# deploy/build: runs locally before shipping: type-check, lint, compile to build/
+set -e
+npm run build

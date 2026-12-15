@@ -1,0 +1,12 @@
+# deploy/config: read by `deploy` (Dev/deploy). Shell syntax.
+NAME=eit
+
+# What gets sent to the server. Everything else there (database.sqlite, config.json) is left alone.
+# DB_SETUP.sql is read by the bot at startup.
+SHIP=(build DB_SETUP.sql package.json package-lock.json)
+
+# Must exist on the server before it starts. Copied by hand once, never deployed.
+SECRETS=(config.json)
+
+# Backed up before every deploy.
+BACKUP_SQLITE=(database.sqlite)

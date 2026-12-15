@@ -1,0 +1,14 @@
+#!/bin/bash
+# deploy/install: runs on the server in /srv/apps/eit after the files arrive, before the restart.
+# Slash commands need nothing here: the bot registers them itself on every start.
+set -euo pipefail
+
+# dependencies: reinstall only when package.json or the lockfile changed
+hash=$(cat package.json package-lock.json | sha256sum | cut -d' ' -f1)
+if [ "$(cat .lockhash 2>/dev/null || true)" = "$hash" ]; then
+	echo "    dependencies unchanged"
+else
+	echo "    installing dependencies..."
+	npm ci --omit=dev --no-audit --no-fund
+	echo "$hash" > .lockhash
+fi

@@ -1,0 +1,3 @@
+#!/bin/sh
+# deploy/start: how the server runs EIT (systemd runs this from /srv/apps/eit)
+exec node build/index.js
