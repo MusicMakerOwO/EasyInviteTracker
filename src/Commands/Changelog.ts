@@ -54,6 +54,14 @@ const CHANGELOG: Record<string, {date: string, changes: string[]}> = {
 			"General house cleaning and dependency updates"
 		]
 	},
+	"4.1.0": {
+		date: "2026 December 18th",
+		changes: [
+			"Added an API to post bot stats for website",
+			"Moved bot secrets from config.json to .env",
+			"General code cleanup"
+		]
+	},
 }
 
 function ParseSemver(input: string): [major: string, minor: string, patch: string] {
