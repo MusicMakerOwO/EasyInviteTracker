@@ -29,7 +29,7 @@ npm run lint:fix
 
 ## Architecture
 
-`src/index.ts` is the entry point and holds all the wiring: it puts the handlers on the client, registers the slash commands, logs in, syncs every guild on `ready`, schedules the two recurring tasks (`RefreshServers` every hour, `RefreshStatus` every minute) and handles shutdown. The `client` and `Database` singletons are imported directly, there is no dependency injection.
+`src/index.ts` is the entry point and holds all the wiring: it puts the handlers on the client, registers the slash commands, logs in, syncs every guild on `ready`, schedules the three recurring tasks (`RefreshServers` every hour, `RefreshStatus` every minute, `PushStats` every hour) and handles shutdown. The `client` and `Database` singletons are imported directly, there is no dependency injection.
 
 ### Registration via barrel files
 
@@ -65,6 +65,10 @@ The `Invites` table is a cache of Discord's state, not a source of truth: `DB_SE
 - `CRUD/*` each keep an in-memory set of IDs or codes whose fetch failed, forgotten after 10 minutes. `GetInvite` falls back DB → vanity code → Discord fetch; `GetGuild` falls back DB → client cache → Discord fetch. `GetUser` does not fall back: it returns `null` for an ID without a row in `Users`, and for a known ID it refreshes the row from the client cache or a Discord fetch.
 
 DB access goes through `src/CRUD/*` and the `Simple*` row types, apart from one-off statements (`log_channel`, `last_sync`, `left_at`, counts) written where they are used; discord.js objects are converted with `Utils/Parsers.ts`. Timestamps are stored as Unix **seconds**. Vanity invites are never stored in `Invites` (`ParseInvite` throws on them) — they live in `Guilds.vanity_code`.
+
+### Website stats
+
+`Utils/PushStats.ts` posts the server, user and invite counts to `https://api.invitetracker.dev/stats` (the `~/Dev/EIT_API` project), with `API_KEY` from `config.json` in the `key` header. It has to match `ACCESS_KEY` in the API's `.env`. Nothing is posted in `DEV_MODE` or when `API_KEY` is empty.
 
 ### Other conventions
 
