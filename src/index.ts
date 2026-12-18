@@ -16,6 +16,7 @@ import * as Commands from "./Commands";
 import * as Buttons from "./Buttons";
 import * as Menus from "./Menus";
 import * as Events from "./Events";
+import { config } from "./config";
 
 const preloadEnd = process.hrtime.bigint();
 const preloadTime = Number(preloadEnd - preloadStart) / 1e6;
@@ -46,7 +47,7 @@ for (const event of Object.values(Events)) {
 void RegisterCommands(client);
 
 Log('INFO', `Logging in...`);
-void client.login(client.config.TOKEN);
+void client.login(config.TOKEN);
 client.once('ready', function () {
 	Log('DEBUG', `Logged in as ${client.user!.tag}!`);
 

@@ -1,5 +1,5 @@
 import { client } from "../Client";
-import config from "../config";
+import { config } from "../config";
 import { Database } from "../Database";
 import { STATS_URL } from "./Constants";
 import { Log } from "./Log";
@@ -7,7 +7,7 @@ import { Log } from "./Log";
 /** Sends the numbers shown on the website to the API */
 export async function PushStats(): Promise<void> {
 	if (config.DEV_MODE) return Log('DEBUG', 'Posting stats is disabled in dev mode');
-	if (!config.API_KEY) return Log('WARN', 'API_KEY is empty in config.json - Stats are not posted');
+	if (!config.API_KEY) return Log('WARN', 'API_KEY is not set in .env - Stats are not posted');
 
 	try {
 		const stats = {

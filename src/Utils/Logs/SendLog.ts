@@ -2,7 +2,7 @@ import {Guild, MessageCreateOptions} from "discord.js";
 import {Database} from "../../Database";
 import {client} from "../../Client";
 import {inspect} from "node:util";
-import config from "../../config";
+import {config} from "../../config";
 
 export async function SendLog(guild: Guild, message: MessageCreateOptions): Promise<void> {
 	if (config.DEV_MODE) console.log( inspect(message, {depth: undefined, colors: true}) );

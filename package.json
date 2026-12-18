@@ -2,6 +2,7 @@
 	"dependencies": {
 		"better-sqlite3": "^13.0.3",
 		"discord.js": "14.16",
+		"dotenv": "^17.4.2",
 		"source-map-support": "^0.5.21"
 	},
 	"scripts": {

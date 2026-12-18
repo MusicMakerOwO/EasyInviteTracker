@@ -17,13 +17,13 @@ npm run lint:fix
 
 - The compiler is `tsgo` (`@typescript/native-preview`, TypeScript 7), not `tsc`.
 - There are no tests and no CI: `npm test` prints a message and exits 0. Verifying a change means `npm run check`.
-- There is no watch / dev runner. Running the bot means build then start, and it logs in with the real token from `config.json`.
+- There is no watch / dev runner. Running the bot means build then start, and it logs in with the real token from `.env`.
 - The bot registers its slash commands itself: every start sends the command list to Discord, so a changed command (name, description, options) is live after the next start.
 - **Do not run `npm run build` just to see whether the code compiles.** It deletes `build/`, which a running bot is started from. `npm run check` emits nothing; to look at the output use `npx tsgo -p tsconfig.json --outDir /tmp/somewhere`.
 
 ## Runtime files (all gitignored, resolved relative to the repo root from `build/`)
 
-- `config.json` — required by `src/config.ts`, which exits the process if a key is missing or of the wrong type. Adding a config key means updating both `IConfig` and `ConfigTemplate` in that file.
+- `.env` — loaded by `src/config.ts`, which exits the process if `TOKEN` or `APP_ID` is missing or empty. `API_KEY` and `DEV_MODE` are optional. Everything else reads the typed `config` object, not `process.env`. Adding a key means updating `config` in that file and the tracked `.env.example`.
 - `database.sqlite` — created on first run.
 - `DB_SETUP.sql` (tracked) — executed in full on every startup by `src/Database.ts` using a hand-rolled statement splitter (`ParseQueries`), so every statement must be idempotent (`IF NOT EXISTS`). Its last statement, `DELETE FROM Invites`, is what empties the invite cache on each start. This is the only place schema lives; there are no migrations. Keep `src/Typings/DatabaseTypes.ts` in sync with it by hand.
 
@@ -68,7 +68,7 @@ DB access goes through `src/CRUD/*` and the `Simple*` row types, apart from one-
 
 ### Website stats
 
-`Utils/PushStats.ts` posts the server, user and invite counts to `https://api.invitetracker.dev/stats` (the `~/Dev/EIT_API` project), with `API_KEY` from `config.json` in the `key` header. It has to match `ACCESS_KEY` in the API's `.env`. Nothing is posted in `DEV_MODE` or when `API_KEY` is empty.
+`Utils/PushStats.ts` posts the server, user and invite counts to `https://api.invitetracker.dev/stats` (the `~/Dev/EIT_API` project), with `API_KEY` from `.env` in the `key` header. It has to match `ACCESS_KEY` in the API's `.env`. Nothing is posted in `DEV_MODE` or when `API_KEY` is empty.
 
 ### Other conventions
 

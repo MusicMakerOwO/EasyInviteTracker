@@ -1,4 +1,4 @@
-import config from '../config';
+import { config } from '../config';
 import https from 'node:https';
 import { Log } from './Log';
 import {InteractionContextType} from "discord.js";

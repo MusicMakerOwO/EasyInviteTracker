@@ -1,34 +1,19 @@
+import * as dotenv from "dotenv";
 import {Log} from "./Utils/Log";
 
-export type IConfig = {
-	TOKEN: string;
-	APP_ID: string;
-	DEV_MODE: boolean;
-	/** Has to match ACCESS_KEY of the API, empty = stats are not posted */
-	API_KEY: string;
-}
+dotenv.config({ path: `${__dirname}/../.env`, quiet: true });
 
-const ConfigTemplate: { [K in keyof IConfig]: IConfig[K] extends string ? 'string' : 'boolean' } = {
-	TOKEN: 'string',
-	APP_ID: 'string',
-	DEV_MODE: 'boolean',
-	API_KEY: 'string',
-}
-
-/* eslint-disable @typescript-eslint/no-require-imports */
-const config = require('../config.json') as IConfig;
-/* eslint-enable @typescript-eslint/no-require-imports */
-
-for (const [key, type] of Object.entries(ConfigTemplate) as [ keyof typeof ConfigTemplate, 'string' | 'boolean' ][]) {
-	if (!(key in config)) {
-		Log('ERROR', `[~] Missing ${key} in config.json`);
-		process.exit(1);
-	}
-
-	if (typeof config[key] !== type) {
-		Log('ERROR', `[~] Expected ${key} to be a ${type} in config.json - Got ${typeof config[key]} instead`);
+for (const key of ['TOKEN', 'APP_ID']) {
+	if (!process.env[key]) {
+		Log('ERROR', `[~] Missing ${key} in .env`);
 		process.exit(1);
 	}
 }
 
-export default config;
+export const config = {
+	TOKEN: process.env.TOKEN!,
+	APP_ID: process.env.APP_ID!,
+	// env values are always strings, "false" would count as on without this
+	DEV_MODE: !['', '0', 'false'].includes((process.env.DEV_MODE ?? '').toLowerCase()),
+	API_KEY: process.env.API_KEY ?? '',
+};

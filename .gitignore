@@ -10,4 +10,5 @@ tsconfig.tsbuildinfo
 database.sqlite*
 
 node_modules/
+.env
 config.json

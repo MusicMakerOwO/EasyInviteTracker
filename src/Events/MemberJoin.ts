@@ -8,7 +8,7 @@ import {COLOR, EMOJI, MAX_INVITES_PER_GUILD} from "../Utils/Constants";
 import {SendLog} from "../Utils/Logs/SendLog";
 import {GetUser, SaveMember} from "../CRUD/Users";
 import {GetGuild} from "../CRUD/Guild";
-import config from "../config";
+import {config} from "../config";
 import { client } from "../Client";
 
 export default {

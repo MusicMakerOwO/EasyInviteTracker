@@ -1,11 +1,8 @@
 import { Client, Partials } from 'discord.js';
 import {ButtonHandler, CommandHandler, ModalHandler, SelectMenuHandler} from "./Typings/HandlerTypes";
-import config, {IConfig} from "./config";
 import { FIFOCache } from "./Utils/FIFOCache";
 
 interface IClient extends Client {
-	config: IConfig;
-
 	commands: Map<string, CommandHandler>;
 	buttons: Map<string, ButtonHandler>;
 	menus: Map<string, SelectMenuHandler>;
@@ -29,7 +26,6 @@ const client = new Client({
 	]
 }) as IClient;
 
-client.config = config;
 client.commands = new Map();
 client.buttons = new Map();
 client.menus = new Map();

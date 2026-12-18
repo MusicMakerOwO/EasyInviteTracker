@@ -2,7 +2,7 @@ import {Guild} from "discord.js";
 import {Log} from "./Log";
 import {Database} from "../Database";
 import {SaveUser} from "../CRUD/Users";
-import config from "../config";
+import { config }from "../config";
 
 const MAX_FETCH_SIZE = 1000;
 
