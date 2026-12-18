@@ -4,12 +4,15 @@ export type IConfig = {
 	TOKEN: string;
 	APP_ID: string;
 	DEV_MODE: boolean;
+	/** Has to match ACCESS_KEY of the API, empty = stats are not posted */
+	API_KEY: string;
 }
 
 const ConfigTemplate: { [K in keyof IConfig]: IConfig[K] extends string ? 'string' : 'boolean' } = {
 	TOKEN: 'string',
 	APP_ID: 'string',
 	DEV_MODE: 'boolean',
+	API_KEY: 'string',
 }
 
 /* eslint-disable @typescript-eslint/no-require-imports */

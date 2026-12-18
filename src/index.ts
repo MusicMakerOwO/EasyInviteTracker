@@ -10,6 +10,7 @@ import { ActivityType } from "discord.js";
 import { client } from './Client';
 import { SyncInvitesForGuild } from "./Utils/SyncInvites";
 import { SyncMembersForGuild } from "./Utils/SyncMemers";
+import { PushStats } from "./Utils/PushStats";
 
 import * as Commands from "./Commands";
 import * as Buttons from "./Buttons";
@@ -56,6 +57,8 @@ client.once('ready', function () {
 
 	TaskScheduler.schedule(RefreshServers, 60 * 60 * 1000); // every hour
 	TaskScheduler.schedule(RefreshStatus, 10 * 1000, 60 * 1000);
+	// every hour, the first one waits for the syncs above to fill the caches it counts
+	TaskScheduler.schedule(PushStats, 5 * 60 * 1000, 60 * 60 * 1000);
 });
 
 async function RefreshServers() {

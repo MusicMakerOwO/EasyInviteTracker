@@ -33,3 +33,5 @@ export const EMOJI = {
 
 export const INVITE_PURGE_REASON = "Purging invites";
 export const MAX_INVITES_PER_GUILD = 300;
+
+export const STATS_URL = 'https://api.invitetracker.dev/stats';
